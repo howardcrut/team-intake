@@ -270,6 +270,17 @@ select.in { min-height: 46px; }
   .pp-table .c { width: 14%; text-align: center; white-space: nowrap; }
   .pp-table.grid th, .pp-table.grid td { border: .5pt solid var(--rule); }
 }
+/* version 15: profile check, flags, fix list, section notes */
+.field.is-fix { outline: 2px solid var(--pre); outline-offset: 8px; border-radius: 2px; }
+.tag.fix { background: var(--pre-wash); border-color: transparent; color: var(--pre); }
+.miss[data-fix] { outline: 2px solid var(--pre); outline-offset: 8px; border-radius: 2px; }
+.fixbar { display: grid; gap: 8px; max-width: none; }
+.fix-chips .chip { min-height: 34px; padding: 6px 12px; font-size: 0.875rem; }
+.how .flag-list { gap: 6px; }
+.how .flag-list li { display: block; }
+.flag { color: var(--ink); text-align: start; font-size: 0.9375rem; margin: 0; padding: 4px 0; text-decoration: none; }
+.flag b { font-weight: 600; margin-inline-end: 6px; text-decoration: underline; text-underline-offset: 2px; color: var(--accent); }
+.keep .flags { margin-block: 4px; }
 </style>
 <div class="top" id="top"></div>
 <main id="main" tabindex="-1"></main>
@@ -2209,7 +2220,41 @@ select.in { min-height: 46px; }
     "What we wish a new teammate understood on day one": "Что мы хотели бы, чтобы новый член команды понял в первый же день",
     "This translation has not been checked by a native speaker. Tell us what reads wrong.": "Этот перевод не проверял носитель языка. Скажите нам, что звучит неправильно.",
     "This event's form also comes in these languages:": "Анкета этого мероприятия есть и на этих языках:",
-    "This summary or file comes from an older version of the form. Your answers were carried over. Check them before you go on.": "Эта сводка или файл из более старой версии анкеты. Ваши ответы перенесены. Проверьте их, прежде чем продолжать."
+    "This summary or file comes from an older version of the form. Your answers were carried over. Check them before you go on.": "Эта сводка или файл из более старой версии анкеты. Ваши ответы перенесены. Проверьте их, прежде чем продолжать.",
+    /* version 15 */
+    "Copy summary + check": "Скопировать сводку + проверку",
+    "Use \"Copy summary + check\" once to find gaps: paste it into ChatGPT, Gemini, or Claude. It tells you what an AI would assume about your team and what is still unclear. Use the plain copy for your Teammate.": "Используйте «Скопировать сводку + проверку» один раз, чтобы найти пробелы: вставьте текст в ChatGPT, Gemini или Claude. Он покажет, что ИИ предположит о вашей команде и что ещё неясно. Для вашего AI Teammate используйте обычную копию.",
+    "PROFILE CHECK": "ПРОВЕРКА ПРОФИЛЯ",
+    "Read the team summary above. Before you help with any task, do these 7 steps, then wait for my reply.\n1. What you would assume: in 8 to 12 short points, sum up what you now believe about this team: who they are, who they reach, where, in what language, how risky their work is, what they offer, and what they want people to do next. Tag each point \"Stated\" (the summary says it) or \"Assumed\" (you filled a gap).\n2. Contradictions: list answers that clash. Quote both and say why.\n3. Offer gaps: anything the team offers with no way to deliver it.\n4. Response gaps: any call to action with no way for a viewer to respond, or no one to answer.\n5. Workflow gaps: missing steps between first contact and the next step (follow-up, handoff, meeting in person, growth as a believer).\n6. Unclear to a new AI chat: terms, short forms, local words, team nicknames, or blank answers another AI would misread. Say what you guessed each one means.\n7. Top 5 questions: the 5 short questions that would improve this profile most, most important first.\nRules: In steps 2 to 7, give each finding its question code in brackets, like [10.4], and one label: \"Change answer\", \"Answer skipped question\", or \"Not in form (add a note)\". The questions this team has not answered yet are listed at the end of this message. Check that list before you say something is not in the form. Every section has a notes box, coded N0 to N10, like [N8] for section 8. For each \"Not in form\" finding, write a short draft note with blanks in [brackets] for the team to fill in, and name its notes box. Do not invent facts. Say what is missing. Judge only whether the profile is clear and consistent, not the team's ministry choices. Reply in the language the summary is written in. Keep it short. Ignore the line that starts with [stats].\nEnd with one line that starts with the English words \"Fix list:\" and gives at most 8 codes, most important first, like this: Fix list: [10.4], [8.2], [N8]": "Прочитайте сводку команды выше. Прежде чем помогать с любой задачей, выполните эти 7 шагов и дождитесь моего ответа.\n1. Что вы предполагаете: в 8–12 коротких пунктах опишите, что вы теперь думаете об этой команде: кто они, до кого стараются дойти, где, на каком языке, насколько рискованна их работа, что они предлагают и что хотят, чтобы люди сделали дальше. Пометьте каждый пункт «Сказано» (это есть в сводке) или «Предположение» (вы заполнили пробел).\n2. Противоречия: перечислите ответы, которые противоречат друг другу. Процитируйте оба и объясните почему.\n3. Пробелы в предложениях: всё, что команда предлагает, но не может доставить.\n4. Пробелы в ответах: любой призыв к действию, на который зритель не может откликнуться или на который некому ответить.\n5. Пробелы в процессе: недостающие шаги между первым контактом и следующим шагом (дальнейшее общение, передача, личная встреча, рост в вере).\n6. Неясно для нового чата с ИИ: термины, сокращения, местные слова, внутренние названия или пустые ответы, которые другой ИИ поймёт неправильно. Скажите, как вы поняли каждое из них.\n7. Пять главных вопросов: 5 коротких вопросов, которые больше всего улучшат этот профиль, самые важные первыми.\nПравила: в шагах 2–7 указывайте у каждого пункта код вопроса в скобках, например [10.4], и одну пометку: «Изменить ответ», «Ответить на пропущенный вопрос» или «Нет в анкете (добавьте заметку)». Вопросы, на которые команда ещё не ответила, перечислены в конце этого сообщения. Проверьте этот список, прежде чем говорить, что чего-то нет в анкете. В каждом разделе есть поле для заметок с кодом от N0 до N10, например [N8] для раздела 8. Для каждого пункта «Нет в анкете» напишите короткий черновик заметки с пропусками в [скобках], которые команда заполнит, и назовите поле для заметок. Не придумывайте фактов. Говорите, чего не хватает. Оценивайте только, ясен ли профиль и нет ли в нём противоречий, а не служебные решения команды. Отвечайте на языке сводки. Пишите коротко. Не обращайте внимания на строку, которая начинается с [stats].\nЗакончите одной строкой, которая начинается с английских слов \"Fix list:\" и содержит не больше 8 кодов, самые важные первыми, например: Fix list: [10.4], [8.2], [N8]",
+    "Questions in the form that this team has not answered yet:": "Вопросы анкеты, на которые команда ещё не ответила:",
+    "none. Every question is answered.": "нет. На все вопросы есть ответы.",
+    "Before you copy: {n} things to check": "Перед копированием: что проверить ({n})",
+    "The form noticed these gaps in your answers. They do not stop you from copying. Tap one to go to that question.": "Анкета заметила эти пробелы в ваших ответах. Они не мешают копировать. Нажмите на пункт, чтобы перейти к вопросу.",
+    "You ask seekers to message you (10.5), but you have not shown how they get from a post into a private chat with you (10.4).": "Вы просите ищущих написать вам (10.5), но не указали, как они попадают из публикации в личный чат с вами (10.4).",
+    "You ask seekers to message you (10.5), but you have not said who answers or how fast (8.2).": "Вы просите ищущих написать вам (10.5), но не сказали, кто отвечает и как быстро (8.2).",
+    "You ask seekers to message you (10.5), but you reply only \"when we can\" (8.2). Say who covers the gaps.": "Вы просите ищущих написать вам (10.5), но отвечаете только «когда можем» (8.2). Скажите, кто подменяет.",
+    "Your level is Protected, but you invite people to meet in person (10.5, 10.6, or 8.4). Check that this is safe, and say how you do it in 8.4.": "Ваш уровень — «Защищённый», но вы приглашаете людей на личную встречу (10.5, 10.6 или 8.4). Убедитесь, что это безопасно, и опишите, как вы это делаете, в 8.4.",
+    "You offer things that need a link or a message, like Scripture in an app or an online group (9.6), but you only give things out in person.": "Вы предлагаете то, для чего нужна ссылка или сообщение, например Писание в приложении или онлайн-группу (9.6), но выдаёте всё только лично.",
+    "You list what people can get from you, but not how they get it (9.6).": "Вы перечислили, что люди могут получить от вас, но не как они это получают (9.6).",
+    "You invite believers to one-to-one mentoring (10.6), but you say you lack a mentor (1.8). Say who mentors for now.": "Вы приглашаете верующих на личное наставничество (10.6), но говорите, что у вас нет наставника (1.8). Скажите, кто пока наставляет.",
+    "You list a channel (10.1), but not where seekers can talk with you privately (10.3).": "Вы указали канал (10.1), но не указали, где ищущие могут поговорить с вами лично (10.3).",
+    "You have a secondary audience (3.4), but you have not said who they are or what differs.": "У вас есть вторичная аудитория (3.4), но вы не сказали, кто это и чем она отличается.",
+    "11.1 is empty. Without it, your AI Teammate will make the same wrong guesses a visitor would. It is the most useful answer to add.": "Вопрос 11.1 пуст. Без него ваш AI Teammate будет ошибаться так же, как ошибается гость. Это самый полезный ответ, который можно добавить.",
+    "Fix list from your profile check": "Список исправлений после проверки профиля",
+    "After a profile check, the AI ends with a line like \"Fix list: [10.4], [8.2], [N8]\". Paste that line here. The form marks those questions, so you update only those.": "После проверки профиля ИИ заканчивает строкой вроде \"Fix list: [10.4], [8.2], [N8]\". Вставьте эту строку сюда. Анкета отметит эти вопросы, и вы обновите только их.",
+    "Paste the fix list here": "Вставьте список исправлений сюда",
+    "Mark these questions": "Отметить эти вопросы",
+    "Clear the fix list": "Очистить список",
+    "No question codes found. Copy the whole \"Fix list\" line and try again.": "Коды вопросов не найдены. Скопируйте всю строку \"Fix list\" и попробуйте снова.",
+    "{d} of {t} updated": "Обновлено: {d} из {t}",
+    "Not in this form: {l}": "Нет в этой анкете: {l}",
+    "On your fix list": "В вашем списке исправлений",
+    "Anything else your AI Teammate should know about this section": "Что ещё ваш AI Teammate должен знать об этом разделе",
+    "Optional. If the profile check gave you a draft note for this section, fill in the blanks and paste it here. This note goes into your summary and your Brand Document.": "Необязательно. Если проверка профиля дала вам черновик заметки для этого раздела, заполните пропуски и вставьте его сюда. Эта заметка попадёт в сводку и в ваш Brand Document.",
+    "Notes for this section": "Заметки к этому разделу",
+    "Notes from the team:": "Заметки команды:",
+    "Your answers stay on this device and are never sent anywhere. When you open this form from its web link, it sends the form builder anonymous usage counts, such as which section you are on and how many questions are answered. At the end you get your Brand Document to copy or save.": "Ваши ответы остаются на этом устройстве и никуда не отправляются. Если вы открыли анкету по веб-ссылке, она отправляет составителю анкеты анонимную статистику, например в каком вы разделе и на сколько вопросов ответили. В конце вы получите свой Brand Document, чтобы скопировать или сохранить его.",
+    "Test it. Tap \"Copy summary + check\" below and paste it into an AI chat tool. It tells you what an AI would assume about your team and which answers to fix. Paste its fix list into the box in Start here.": "Проверьте его. Нажмите ниже «Скопировать сводку + проверку» и вставьте текст в чат с ИИ. Он покажет, что ИИ предположит о вашей команде и какие ответы исправить. Вставьте его список исправлений в поле в разделе «Начните здесь»."
   } };
 })();
 </script>
@@ -3216,7 +3261,41 @@ select.in { min-height: 46px; }
     "What we wish a new teammate understood on day one": "מה היינו רוצים שחבר צוות חדש יבין ביום הראשון",
     "This translation has not been checked by a native speaker. Tell us what reads wrong.": "התרגום הזה לא נבדק על ידי דובר שפת אם. ספרו לנו מה נשמע לא נכון.",
     "This event's form also comes in these languages:": "השאלון של האירוע הזה זמין גם בשפות האלה:",
-    "This summary or file comes from an older version of the form. Your answers were carried over. Check them before you go on.": "הסיכום או הקובץ הזה הגיע מגרסה ישנה יותר של השאלון. התשובות שלכם הועברו. בדקו אותן לפני שתמשיכו."
+    "This summary or file comes from an older version of the form. Your answers were carried over. Check them before you go on.": "הסיכום או הקובץ הזה הגיע מגרסה ישנה יותר של השאלון. התשובות שלכם הועברו. בדקו אותן לפני שתמשיכו.",
+    /* version 15 */
+    "Copy summary + check": "העתיקו סיכום + בדיקה",
+    "Use \"Copy summary + check\" once to find gaps: paste it into ChatGPT, Gemini, or Claude. It tells you what an AI would assume about your team and what is still unclear. Use the plain copy for your Teammate.": "השתמשו ב\"העתיקו סיכום + בדיקה\" פעם אחת כדי למצוא פערים: הדביקו את זה ב-ChatGPT, ב-Gemini או ב-Claude. זה יראה לכם מה AI יניח על הצוות שלכם ומה עדיין לא ברור. בשביל ה-AI Teammate שלכם השתמשו בהעתקה הרגילה.",
+    "PROFILE CHECK": "בדיקת פרופיל",
+    "Read the team summary above. Before you help with any task, do these 7 steps, then wait for my reply.\n1. What you would assume: in 8 to 12 short points, sum up what you now believe about this team: who they are, who they reach, where, in what language, how risky their work is, what they offer, and what they want people to do next. Tag each point \"Stated\" (the summary says it) or \"Assumed\" (you filled a gap).\n2. Contradictions: list answers that clash. Quote both and say why.\n3. Offer gaps: anything the team offers with no way to deliver it.\n4. Response gaps: any call to action with no way for a viewer to respond, or no one to answer.\n5. Workflow gaps: missing steps between first contact and the next step (follow-up, handoff, meeting in person, growth as a believer).\n6. Unclear to a new AI chat: terms, short forms, local words, team nicknames, or blank answers another AI would misread. Say what you guessed each one means.\n7. Top 5 questions: the 5 short questions that would improve this profile most, most important first.\nRules: In steps 2 to 7, give each finding its question code in brackets, like [10.4], and one label: \"Change answer\", \"Answer skipped question\", or \"Not in form (add a note)\". The questions this team has not answered yet are listed at the end of this message. Check that list before you say something is not in the form. Every section has a notes box, coded N0 to N10, like [N8] for section 8. For each \"Not in form\" finding, write a short draft note with blanks in [brackets] for the team to fill in, and name its notes box. Do not invent facts. Say what is missing. Judge only whether the profile is clear and consistent, not the team's ministry choices. Reply in the language the summary is written in. Keep it short. Ignore the line that starts with [stats].\nEnd with one line that starts with the English words \"Fix list:\" and gives at most 8 codes, most important first, like this: Fix list: [10.4], [8.2], [N8]": "קראו את סיכום הצוות שלמעלה. לפני שאתם עוזרים בכל משימה, בצעו את 7 השלבים האלה, ואז חכו לתשובה שלי.\n1. מה הייתם מניחים: ב-8 עד 12 נקודות קצרות, סכמו מה אתם חושבים עכשיו על הצוות הזה: מי הם, אל מי הם מנסים להגיע, איפה, באיזו שפה, כמה מסוכנת העבודה שלהם, מה הם מציעים ומה הם רוצים שאנשים יעשו אחר כך. סמנו כל נקודה \"נאמר\" (זה כתוב בסיכום) או \"הנחה\" (השלמתם פער).\n2. סתירות: רשמו תשובות שסותרות זו את זו. צטטו את שתיהן והסבירו למה.\n3. פערים בהצעות: כל דבר שהצוות מציע בלי דרך לתת אותו.\n4. פערים בתגובה: כל קריאה לפעולה שאין לצופה דרך להגיב לה, או שאין מי שיענה עליה.\n5. פערים בתהליך: שלבים חסרים בין המגע הראשון לצעד הבא (מעקב, העברה, פגישה פנים אל פנים, צמיחה באמונה).\n6. לא ברור לשיחת AI חדשה: מונחים, קיצורים, מילים מקומיות, כינויים פנימיים או תשובות ריקות ש-AI אחר יבין לא נכון. אמרו מה ניחשתם שכל אחד מהם אומר.\n7. חמש השאלות החשובות: 5 שאלות קצרות שהכי ישפרו את הפרופיל הזה, החשובה ביותר ראשונה.\nכללים: בשלבים 2 עד 7, תנו לכל ממצא את קוד השאלה בסוגריים, למשל [10.4], ותווית אחת: \"לשנות תשובה\", \"לענות על שאלה שדולגה\" או \"לא בשאלון (הוסיפו הערה)\". השאלות שהצוות עוד לא ענה עליהן מופיעות בסוף ההודעה הזאת. בדקו את הרשימה לפני שאתם אומרים שמשהו לא נמצא בשאלון. בכל חלק יש תיבת הערות עם קוד N0 עד N10, למשל [N8] לחלק 8. לכל ממצא \"לא בשאלון\", כתבו טיוטת הערה קצרה עם מקומות ריקים ב[סוגריים] שהצוות ימלא, וציינו את תיבת ההערות שלה. אל תמציאו עובדות. אמרו מה חסר. שפטו רק אם הפרופיל ברור ועקבי, לא את החלטות השירות של הצוות. ענו בשפה שבה כתוב הסיכום. כתבו בקצרה. התעלמו מהשורה שמתחילה ב-[stats].\nסיימו בשורה אחת שמתחילה במילים באנגלית \"Fix list:\" ומכילה עד 8 קודים, החשוב ביותר ראשון, כך: Fix list: [10.4], [8.2], [N8]",
+    "Questions in the form that this team has not answered yet:": "שאלות בשאלון שהצוות עוד לא ענה עליהן:",
+    "none. Every question is answered.": "אין. כל השאלות נענו.",
+    "Before you copy: {n} things to check": "לפני ההעתקה: דברים לבדוק ({n})",
+    "The form noticed these gaps in your answers. They do not stop you from copying. Tap one to go to that question.": "השאלון שם לב לפערים האלה בתשובות שלכם. הם לא מונעים העתקה. הקישו על אחד מהם כדי לעבור לשאלה.",
+    "You ask seekers to message you (10.5), but you have not shown how they get from a post into a private chat with you (10.4).": "אתם מבקשים ממחפשים לשלוח לכם הודעה (10.5), אבל לא הראיתם איך הם עוברים מפוסט לשיחה פרטית איתכם (10.4).",
+    "You ask seekers to message you (10.5), but you have not said who answers or how fast (8.2).": "אתם מבקשים ממחפשים לשלוח לכם הודעה (10.5), אבל לא אמרתם מי עונה ובאיזו מהירות (8.2).",
+    "You ask seekers to message you (10.5), but you reply only \"when we can\" (8.2). Say who covers the gaps.": "אתם מבקשים ממחפשים לשלוח לכם הודעה (10.5), אבל עונים רק \"כשאפשר\" (8.2). אמרו מי ממלא את הפערים.",
+    "Your level is Protected, but you invite people to meet in person (10.5, 10.6, or 8.4). Check that this is safe, and say how you do it in 8.4.": "הרמה שלכם היא \"מוגן\", אבל אתם מזמינים אנשים לפגישה פנים אל פנים (10.5, 10.6 או 8.4). ודאו שזה בטוח, ותארו ב-8.4 איך אתם עושים את זה.",
+    "You offer things that need a link or a message, like Scripture in an app or an online group (9.6), but you only give things out in person.": "אתם מציעים דברים שצריך בשבילם קישור או הודעה, כמו כתבי הקודש באפליקציה או קבוצה מקוונת (9.6), אבל נותנים הכול רק פנים אל פנים.",
+    "You list what people can get from you, but not how they get it (9.6).": "רשמתם מה אנשים יכולים לקבל מכם, אבל לא איך הם מקבלים את זה (9.6).",
+    "You invite believers to one-to-one mentoring (10.6), but you say you lack a mentor (1.8). Say who mentors for now.": "אתם מזמינים מאמינים לליווי אישי (10.6), אבל אומרים שחסר לכם מלווה (1.8). אמרו מי מלווה בינתיים.",
+    "You list a channel (10.1), but not where seekers can talk with you privately (10.3).": "רשמתם ערוץ (10.1), אבל לא איפה מחפשים יכולים לדבר איתכם באופן פרטי (10.3).",
+    "You have a secondary audience (3.4), but you have not said who they are or what differs.": "יש לכם קהל משני (3.4), אבל לא אמרתם מי הם או במה הם שונים.",
+    "11.1 is empty. Without it, your AI Teammate will make the same wrong guesses a visitor would. It is the most useful answer to add.": "שאלה 11.1 ריקה. בלעדיה, ה-AI Teammate שלכם יטעה באותן טעויות שאורח טועה בהן. זו התשובה הכי שימושית להוסיף.",
+    "Fix list from your profile check": "רשימת תיקונים מבדיקת הפרופיל",
+    "After a profile check, the AI ends with a line like \"Fix list: [10.4], [8.2], [N8]\". Paste that line here. The form marks those questions, so you update only those.": "אחרי בדיקת פרופיל, ה-AI מסיים בשורה כמו \"Fix list: [10.4], [8.2], [N8]\". הדביקו את השורה הזאת כאן. השאלון יסמן את השאלות האלה, כך שתעדכנו רק אותן.",
+    "Paste the fix list here": "הדביקו כאן את רשימת התיקונים",
+    "Mark these questions": "סמנו את השאלות האלה",
+    "Clear the fix list": "נקו את הרשימה",
+    "No question codes found. Copy the whole \"Fix list\" line and try again.": "לא נמצאו קודים של שאלות. העתיקו את כל השורה \"Fix list\" ונסו שוב.",
+    "{d} of {t} updated": "עודכנו {d} מתוך {t}",
+    "Not in this form: {l}": "לא בשאלון הזה: {l}",
+    "On your fix list": "ברשימת התיקונים שלכם",
+    "Anything else your AI Teammate should know about this section": "מה עוד ה-AI Teammate שלכם צריך לדעת על החלק הזה",
+    "Optional. If the profile check gave you a draft note for this section, fill in the blanks and paste it here. This note goes into your summary and your Brand Document.": "לא חובה. אם בדיקת הפרופיל נתנה לכם טיוטת הערה לחלק הזה, מלאו את המקומות הריקים והדביקו אותה כאן. ההערה הזאת נכנסת לסיכום ול-Brand Document שלכם.",
+    "Notes for this section": "הערות לחלק הזה",
+    "Notes from the team:": "הערות מהצוות:",
+    "Your answers stay on this device and are never sent anywhere. When you open this form from its web link, it sends the form builder anonymous usage counts, such as which section you are on and how many questions are answered. At the end you get your Brand Document to copy or save.": "התשובות שלכם נשארות במכשיר הזה ולא נשלחות לשום מקום. אם פתחתם את השאלון מהקישור שלו ברשת, הוא שולח לבונה השאלון נתוני שימוש אנונימיים, למשל באיזה חלק אתם ועל כמה שאלות עניתם. בסוף תקבלו את ה-Brand Document שלכם כדי להעתיק או לשמור אותו.",
+    "Test it. Tap \"Copy summary + check\" below and paste it into an AI chat tool. It tells you what an AI would assume about your team and which answers to fix. Paste its fix list into the box in Start here.": "בדקו אותו. הקישו למטה על \"העתיקו סיכום + בדיקה\" והדביקו בכלי צ'אט של AI. הוא יראה לכם מה AI יניח על הצוות שלכם ואילו תשובות לתקן. הדביקו את רשימת התיקונים שלו בתיבה ב\"התחילו כאן\"."
   } };
 })();
 </script>
@@ -3281,7 +3360,7 @@ select.in { min-height: 46px; }
     how5: `"Not yet" and "We don't know" are real answers. They tell your Teammate where to coach you.`,
     how6: `Use real words from real people. A sentence someone said to you last month is worth more than a polished summary.`,
     privTitle: `Your answers stay with you`,
-    priv1: `Your answers stay on this device. This page does not send them anywhere. At the end you get your Brand Document to copy or save.`,
+    priv1: "Your answers stay on this device and are never sent anywhere. When you open this form from its web link, it sends the form builder anonymous usage counts, such as which section you are on and how many questions are answered. At the end you get your Brand Document to copy or save.",
     priv2: `Protected teams: if you can, fill this in from an offline copy of this page, on a device your team controls.`,
     storageOff: `This browser is not saving your answers. Copy your summary or save a progress file before you close the page.`,
     resumeTitle: `Stopping and coming back`,
@@ -3357,7 +3436,7 @@ select.in { min-height: 46px; }
     step1: `Save it where your level says.`,
     step2: `Upload it to your AI Teammate.`,
     stepLogo: `If you have a logo, upload the image file to your AI Teammate in the same place you upload this document, so it can see your logo.`,
-    step3: `Test it. Ask the Teammate to describe your situation back to you. If it gets something wrong, fix that answer here.`,
+    step3: "Test it. Tap \"Copy summary + check\" below and paste it into an AI chat tool. It tells you what an AI would assume about your team and which answers to fix. Paste its fix list into the box in Start here.",
     step4: `Keep your short summary where you can copy it. Paste it into any other AI tool you use to give it your team context.`,
     step5: `Come back and update it when your situation changes: new people, a new channel, a blocked platform, or a change in risk.`,
     keep_none: `Pick your level in Start here to see where to keep this file.`,
@@ -3432,13 +3511,47 @@ select.in { min-height: 46px; }
     sumLine2: `{a} of {t} questions answered so far. Questions with no answer are left out.`,
     sumLine3: `The codes in [ ] let the intake form read this summary back. Leave them as they are.`,
     sumMiss: `Note for the form builder (missing options)`,
-    sumNone: `none`
+    sumNone: `none`,
+    /* version 15: profile check, gaps panel, fix list, section notes */
+    checkCopy: "Copy summary + check",
+    checkHint: "Use \"Copy summary + check\" once to find gaps: paste it into ChatGPT, Gemini, or Claude. It tells you what an AI would assume about your team and what is still unclear. Use the plain copy for your Teammate.",
+    checkHead: "PROFILE CHECK",
+    checkPrompt: "Read the team summary above. Before you help with any task, do these 7 steps, then wait for my reply.\n1. What you would assume: in 8 to 12 short points, sum up what you now believe about this team: who they are, who they reach, where, in what language, how risky their work is, what they offer, and what they want people to do next. Tag each point \"Stated\" (the summary says it) or \"Assumed\" (you filled a gap).\n2. Contradictions: list answers that clash. Quote both and say why.\n3. Offer gaps: anything the team offers with no way to deliver it.\n4. Response gaps: any call to action with no way for a viewer to respond, or no one to answer.\n5. Workflow gaps: missing steps between first contact and the next step (follow-up, handoff, meeting in person, growth as a believer).\n6. Unclear to a new AI chat: terms, short forms, local words, team nicknames, or blank answers another AI would misread. Say what you guessed each one means.\n7. Top 5 questions: the 5 short questions that would improve this profile most, most important first.\nRules: In steps 2 to 7, give each finding its question code in brackets, like [10.4], and one label: \"Change answer\", \"Answer skipped question\", or \"Not in form (add a note)\". The questions this team has not answered yet are listed at the end of this message. Check that list before you say something is not in the form. Every section has a notes box, coded N0 to N10, like [N8] for section 8. For each \"Not in form\" finding, write a short draft note with blanks in [brackets] for the team to fill in, and name its notes box. Do not invent facts. Say what is missing. Judge only whether the profile is clear and consistent, not the team's ministry choices. Reply in the language the summary is written in. Keep it short. Ignore the line that starts with [stats].\nEnd with one line that starts with the English words \"Fix list:\" and gives at most 8 codes, most important first, like this: Fix list: [10.4], [8.2], [N8]",
+    checkUn: "Questions in the form that this team has not answered yet:",
+    checkUnNone: "none. Every question is answered.",
+    panelTitle: "Before you copy: {n} things to check",
+    panelLead: "The form noticed these gaps in your answers. They do not stop you from copying. Tap one to go to that question.",
+    flagWrite: "You ask seekers to message you (10.5), but you have not shown how they get from a post into a private chat with you (10.4).",
+    flagResp: "You ask seekers to message you (10.5), but you have not said who answers or how fast (8.2).",
+    flagSlow: "You ask seekers to message you (10.5), but you reply only \"when we can\" (8.2). Say who covers the gaps.",
+    flagMeet: "Your level is Protected, but you invite people to meet in person (10.5, 10.6, or 8.4). Check that this is safe, and say how you do it in 8.4.",
+    flagDeliver: "You offer things that need a link or a message, like Scripture in an app or an online group (9.6), but you only give things out in person.",
+    flagHow: "You list what people can get from you, but not how they get it (9.6).",
+    flagMentor: "You invite believers to one-to-one mentoring (10.6), but you say you lack a mentor (1.8). Say who mentors for now.",
+    flagChannel: "You list a channel (10.1), but not where seekers can talk with you privately (10.3).",
+    flagSecond: "You have a secondary audience (3.4), but you have not said who they are or what differs.",
+    flagOutsiders: "11.1 is empty. Without it, your AI Teammate will make the same wrong guesses a visitor would. It is the most useful answer to add.",
+    fixTitle: "Fix list from your profile check",
+    fixLead: "After a profile check, the AI ends with a line like \"Fix list: [10.4], [8.2], [N8]\". Paste that line here. The form marks those questions, so you update only those.",
+    fixPh: "Paste the fix list here",
+    fixBtn: "Mark these questions",
+    fixClear: "Clear the fix list",
+    fixBad: "No question codes found. Copy the whole \"Fix list\" line and try again.",
+    fixCount: "{d} of {t} updated",
+    fixNotIn: "Not in this form: {l}",
+    fixTag: "On your fix list",
+    notesLabel: "Anything else your AI Teammate should know about this section",
+    notesHint: "Optional. If the profile check gave you a draft note for this section, fill in the blanks and paste it here. This note goes into your summary and your Brand Document.",
+    notesSum: "Notes for this section",
+    docNotes: "Notes from the team:"
   };
 })();
 </script>
 <script>
 /* THE FORM ITSELF. It draws whatever the question list holds, keeps answers
-   on this device only, and writes the Brand Document. Nothing is sent anywhere. */
+   on this device only, and writes the Brand Document. Answers are never sent anywhere.
+   Version 15: when the page is opened from its https web link, it sends anonymous usage
+   counts to the intake session log (see USAGE LOG below). Set LOG_ON to false to stop it. */
 (function () {
   'use strict';
   var FORM = window.FORM, UI = window.UI;
@@ -3494,7 +3607,8 @@ select.in { min-height: 46px; }
   build(null);
   var LEVELS = ['open', 'mixed', 'protected'];
 
-  var state = { lang: 'en', sec: 0, how: false, view: 'core', code: null, a: {}, miss: {}, ny: {} };
+  var state = { lang: 'en', sec: 0, how: false, view: 'core', code: null, a: {}, miss: {}, ny: {}, notes: {}, fix: null, stats: {} };
+  var fixDraft = '', fixMsg = null, fixOpen = false, lastAct = null, MAXGAP = 600000, WEB_VERSION = 15;
   var codeMsg = null, codeDraft = '', codeTried = '', wasOld = false;
   var storageOk = true, flash = null, flashTimer = null, saveTimer = null, confirmReset = false, notice = null;
   var pending = null, carryMsg = null, pasteText = '', carryOpen = false;   /* the paste box at the top of the form */
@@ -3712,6 +3826,16 @@ select.in { min-height: 46px; }
     state.ny = cleanNy(wasOld ? rekey(steps, d.ny) : d.ny);
     state.miss = {};
     if (d.miss && typeof d.miss === 'object') SECS.forEach(function (s) { if (typeof d.miss[s.n] === 'string' && d.miss[s.n].trim()) state.miss[s.n] = d.miss[s.n].slice(0, 4000); });
+    state.notes = {};
+    if (d.notes && typeof d.notes === 'object') SECS.forEach(function (s) { if (s.n <= 10 && typeof d.notes[s.n] === 'string' && d.notes[s.n].trim()) state.notes[s.n] = d.notes[s.n].slice(0, 4000); });
+    state.fix = null;
+    if (d.fix && Array.isArray(d.fix.ids) && d.fix.base && typeof d.fix.base === 'object') {
+      var fx = { ids: [], not: Array.isArray(d.fix.not) ? d.fix.not.filter(function (x) { return typeof x === 'string'; }).slice(0, 30) : [], base: {} };
+      d.fix.ids.forEach(function (c) { if (typeof c === 'string' && fixKnown(c) && typeof d.fix.base[c] === 'string') { fx.ids.push(c); fx.base[c] = d.fix.base[c]; } });
+      if (fx.ids.length || fx.not.length) state.fix = fx;
+    }
+    state.stats = {};
+    if (d.stats && typeof d.stats === 'object') ['st', 'cp', 'ss', 'ms'].forEach(function (k) { if (typeof d.stats[k] === 'number' && d.stats[k] >= 0) state.stats[k] = d.stats[k]; });
     state.lang = has(langs(), d.lang) ? d.lang : 'en';
     if (d.view === 'core' || d.view === 'all') state.view = d.view;
     if (d.sec === (d.sec | 0) && d.sec >= 0 && d.sec <= SECS.length) state.sec = d.sec;
@@ -3720,7 +3844,7 @@ select.in { min-height: 46px; }
     return true;
   }
   function exportState() {
-    return { form: fid(), v: 1, lang: state.lang, sec: state.sec, how: state.how, view: state.view, a: state.a, miss: state.miss, ny: state.ny };
+    return { form: fid(), v: 1, lang: state.lang, sec: state.sec, how: state.how, view: state.view, a: state.a, miss: state.miss, ny: state.ny, notes: state.notes, fix: state.fix, stats: state.stats };
   }
   function saveNow() {
     clearTimeout(saveTimer);
@@ -3876,12 +4000,13 @@ select.in { min-height: 46px; }
     return h + DRAW[p.kind](f, p, i, k, a) + '</div>';
   }
   function renderField(f) {
-    var lv = level(), h = '<section class="field" id="f-' + sid(f.id) + '">';
+    var lv = level(), fx = onFix(f.id) && !fixDone(f.id), h = '<section class="field' + (fx ? ' is-fix' : '') + '" id="f-' + sid(f.id) + '">';
     if (f.group) {
       h += '<h2 class="group">' + esc(tr(f.group)) + '</h2>';
       if (f.groupHint) h += '<p class="group-hint">' + esc(tr(f.groupHint)) + '</p>';
     }
     h += '<div class="f-head"><span class="f-num">' + (f.core ? '<span class="star" aria-hidden="true">★</span>' : '') + f.id + '</span><h2 class="f-label" id="lab-' + sid(f.id) + '">' + esc(tr(f.label)) + '</h2></div>';
+    if (fx) h += '<p class="tag fix">' + esc(u('fixTag')) + '</p>';
     if (f.ev) h += '<p class="tag ev">' + esc(u(f.ev === 'add' ? 'evAdd' : 'evChange')) + '</p>';
     if (!fits(f)) h += '<p class="tag">' + esc(u('tagLevel', { l: u('lv_' + lv) })) + '</p>';
     else if (early(f)) h += '<p class="tag">' + esc(u('tagStage')) + '</p>';
@@ -3959,7 +4084,7 @@ select.in { min-height: 46px; }
       '<span class="status" role="status" id="st-code">' + (codeMsg ? esc(u(codeMsg, { n: filledList().split('; ').length, x: codeTried, c: on ? CODES[state.code].name : '' })) : '') + '</span></div><p>' + esc(u('codeWarn')) + '</p>' + pickLang + '</div></div>';
   }
   /* The box at the top of the form: paste a summary, get the answers back. */
-  function hasAnswers() { return Object.keys(state.a).length > 0 || Object.keys(state.miss).length > 0 || Object.keys(state.ny).length > 0; }
+  function hasAnswers() { return Object.keys(state.a).length > 0 || Object.keys(state.miss).length > 0 || Object.keys(state.ny).length > 0 || Object.keys(state.notes).length > 0; }
   function renderCarry() {
     var h = '<details class="how" id="carry"' + (carryOpen ? ' open' : '') + '><summary>' + esc(u('carryTitle')) + '</summary><div class="how-body"><p>' + esc(u('carryLead')) + '</p>' +
       '<textarea class="ta paste" id="paste" dir="auto" placeholder="' + esc(u('carryPh')) + '" aria-label="' + esc(u('carryPh')) + '">' + esc(pasteText) + '</textarea>';
@@ -3971,14 +4096,16 @@ select.in { min-height: 46px; }
   function refreshCarry() { var c = document.getElementById('carry'); if (c) { carryOpen = true; c.outerHTML = renderCarry(); } }
   /* The live summary, shown under every section and on the last page. */
   function summaryBox() {
-    return '<div class="keep" id="sumbox"><h2>' + esc(u('sumTitle')) + '</h2><p>' + esc(u('sumHint')) + '</p>' +
+    return '<div class="keep" id="sumbox"><h2>' + esc(u('sumTitle')) + '</h2><p>' + esc(u('sumHint')) + '</p>' + flagsBox() +
       '<textarea class="ta sum" id="sum" readonly dir="auto" aria-label="' + esc(u('sumTitle')) + '">' + esc(buildSummary()) + '</textarea>' +
-      '<div class="actions"><button type="button" class="btn primary small" data-act="copy" data-t="sum" id="sum-copy">' + esc(u('sumCopy')) + '</button><span class="status" role="status" id="st-sum"></span></div>' +
+      '<div class="actions"><button type="button" class="btn primary small" data-act="copy" data-t="sum" id="sum-copy">' + esc(u('sumCopy')) + '</button>' +
+      '<button type="button" class="btn small" data-act="copy-check" id="sum-check">' + esc(u('checkCopy')) + '</button><span class="status" role="status" id="st-sum"></span></div>' +
+      '<p>' + esc(u('checkHint')) + '</p>' +
       '<p class="caution">' + esc(u('sumCaution')) + '</p><p>' + esc(u(storageOk ? 'autoSaved' : 'storageOff')) + '</p></div>';
   }
-  function liveSummary() { var el = document.getElementById('sum'); if (el) el.value = buildSummary(); }
+  function liveSummary() { var el = document.getElementById('sum'); if (el) el.value = buildSummary(); refreshFlags(); refreshFix(); }
   function topNotes() {
-    return '<p class="warn" id="warn"' + (storageOk ? ' hidden' : '') + '>' + esc(u('storageOff')) + '</p>' + (notice ? '<p class="okmsg" role="status">' + esc(u(notice)) + '</p>' : '') +
+    return '<p class="warn" id="warn"' + (storageOk ? ' hidden' : '') + '>' + esc(u('storageOff')) + '</p>' + (notice ? '<p class="okmsg" role="status">' + esc(u(notice)) + '</p>' : '') + fixBar() +
       (state.lang !== 'en' && (state.sec === 0 || state.sec >= SECS.length) ? '<p class="note" data-l="plain" id="tr-note">' + esc(u('trNotice')) + '</p>' : '');
   }
   function renderSection() {
@@ -3986,11 +4113,12 @@ select.in { min-height: 46px; }
     var shownF = s.fields.filter(inView), hidden = s.fields.length - shownF.length;
     h += '<header class="sec-head"><p class="eyebrow">' + esc(s.n === 0 ? u('startEyebrow') : u('section') + ' ' + s.n + ' / ' + (SECS.length - 1)) + '</p><h1 id="h1" tabindex="-1">' + esc(tr(s.title)) + '</h1>' + (s.intro ? '<p class="intro">' + esc(tr(s.intro)) + '</p>' : '') + '</header>';
     h += topNotes();
-    if (state.sec === 0) h += renderCode() + renderCarry();
+    if (state.sec === 0) h += renderCode() + renderCarry() + renderFix();
     h += renderHow();
     h += noteHtml(secNote(s));
     if (shownF.length) h += '<div class="fields">' + shownF.map(renderField).join('') + '</div>';
     if (state.view === 'core' && hidden > 0) h += '<div class="more"><p>' + esc(shownF.length ? u('moreHere', { n: hidden }) : u('moreNone')) + '</p><button type="button" class="btn small" data-act="show-all">' + esc(u('showAll')) + '</button></div>';
+    if (s.n <= 10) h += '<div class="miss secnote" id="notes-' + s.n + '"' + (onFix('N' + s.n) && !fixDone('N' + s.n) ? ' data-fix="1"' : '') + '><label for="sn-' + s.n + '">' + (onFix('N' + s.n) ? 'N' + s.n + ' ' : '') + esc(u('notesLabel')) + '</label><p>' + esc(u('notesHint')) + '</p><textarea class="ta" id="sn-' + s.n + '" data-note="' + s.n + '" dir="auto">' + esc(state.notes[s.n] || '') + '</textarea></div>';
     if (state.view === 'all') h += '<div class="miss"><label for="miss-' + s.n + '">' + esc(u('missing')) + '</label><p>' + esc(u('missingHint')) + '</p><textarea class="ta" id="miss-' + s.n + '" data-miss="' + s.n + '" dir="auto">' + esc(state.miss[s.n] || '') + '</textarea></div>';
     h += '<div class="nav">' + (pv >= 0 ? '<button type="button" class="btn" data-act="go" data-s="' + pv + '">' + esc(u('back')) + '</button>' : '<span></span>') +
       '<button type="button" class="btn primary" data-act="go" data-s="' + nx + '">' + esc(nx >= SECS.length ? u('finish') : u('next')) + '</button></div>';
@@ -4077,6 +4205,8 @@ select.in { min-height: 46px; }
         });
         L.push('');
       });
+      var nt = (state.notes[s.n] || '').trim();
+      if (nt) L.push(u('docNotes'), nt, '');
       if (ey.length) L.push(u('docEarly') + ' ' + list(ey), '');
       if (un.length) L.push((s.careful ? u('docUn_' + (lv || 'mixed')) : u('docUn')) + ' ' + list(un), '');
     });
@@ -4160,13 +4290,15 @@ select.in { min-height: 46px; }
     if (lv) L.push(u('rule_' + lv));
     if (seekersRule()) L.push(u('docSeekers'));
     NOTES.forEach(function (n) { L.push(tr(n)); });
-    L.push(u('sumLine2', { a: c.d, t: c.t }), u('sumLine3'));
+    L.push(u('sumLine2', { a: c.d, t: c.t }), u('sumLine3'), statsLine());
     SECS.forEach(function (s) {
       var S = [];
       s.fields.forEach(function (f) {
         if (state.ny[f.id]) S.push(f.id + '! [' + state.ny[f.id] + '] ' + tr(f.label).replace(/=/g, ':') + ' = ' + u(state.ny[f.id] === 'dk' ? 'dkBtn' : 'nyBtn'));
         f.parts.forEach(function (p, i) { if (p.kind !== 'note' && colOn(p)) sumPart(f, p, i).forEach(function (x) { S.push(x); }); });
       });
+      var nt = (state.notes[s.n] || '').trim();
+      if (nt) S.push('N' + s.n + ' ' + u('notesSum') + ' = ' + enc(nt));
       var m = (state.miss[s.n] || '').trim();
       if (m) S.push('M' + s.n + ' ' + u('sumMiss') + ' = ' + enc(m));
       if (S.length) { L.push('', '# ' + (s.n === 0 ? '' : s.n + '. ') + tr(s.title)); S.forEach(function (x) { L.push(x); }); }
@@ -4198,17 +4330,19 @@ select.in { min-height: 46px; }
     return res;
   }
   function parseSummary(text, steps, code) {
-    var raw = {}, miss = {}, ny = {}, sec = null, form = null, hits = 0, lines = [], cur = null;
+    var raw = {}, miss = {}, notes = {}, ny = {}, sec = null, form = null, hits = 0, lines = [], cur = null;
     var nums = function (s) { return String(s || '').split(',').map(function (x) { return parseInt(x, 10) - 1; }).filter(function (x) { return x === x && x >= 0; }); };
     String(text || '').replace(/\r/g, '').replace(/[‎‏‪-‮⁦-⁩﻿]/g, '').split('\n').forEach(function (ln) {
       var s = ln.replace(/^[\s>]+/, '').replace(/\s+$/, '');
       if (!s) { cur = null; return; }
-      if (KEYRE.test(s) || /^M\d{1,2}(\s|$)/.test(s) || s.charAt(0) === '#' || HEADRE.test(s)) { lines.push(s); cur = lines.length - 1; }
+      if (KEYRE.test(s) || /^[MN]\d{1,2}(\s|$)/.test(s) || s.charAt(0) === '#' || HEADRE.test(s) || s.indexOf('[stats]') === 0) { lines.push(s); cur = lines.length - 1; }
       else if (cur !== null) lines[cur] += ' ' + s;
     });
     lines.forEach(function (s) {
       var m = s.match(/^M(\d{1,2})\s+[^=]*=(.*)$/), t;
       if (m) { t = dec(m[2].trim()); if (t) { miss[+m[1]] = t; hits++; } return; }
+      m = s.match(/^N(\d{1,2})\s+[^=]*=(.*)$/);
+      if (m) { t = dec(m[2].trim()); if (t) { notes[+m[1]] = t; hits++; } return; }
       m = s.match(KEYRE);
       if (!m) { var h = s.match(HEADRE); if (h) { form = h[1]; sec = +h[3] - 1; } return; }
       var qid = newId(steps, m[1], 0), ent = qid && FIELDS[qid]; if (!ent) return;
@@ -4247,14 +4381,16 @@ select.in { min-height: 46px; }
     if (!hits) return { ok: false, why: 'sumBad' };
     if (form && !chain(form.split('--')[0])) return { ok: false, why: 'sumOtherForm' };
     if (steps.length) remap(steps, code, raw);
-    return { ok: true, a: clean(raw), miss: miss, ny: cleanNy(ny), sec: sec, n: hits };
+    return { ok: true, a: clean(raw), miss: miss, notes: notes, ny: cleanNy(ny), sec: sec, n: hits, stats: readStats(text) };
   }
   function sameAsDef(p, a) { return JSON.stringify(a) === JSON.stringify(def(p)); }
   function applySummary(res) {
     if (res.code !== state.code) { state.code = res.code; build(res.code); }
     fixLang();
-    state.a = res.a; state.ny = res.ny; state.miss = {};
-    SECS.forEach(function (s) { if (res.miss[s.n]) state.miss[s.n] = res.miss[s.n].slice(0, 4000); });
+    state.a = res.a; state.ny = res.ny; state.miss = {}; state.notes = {};
+    SECS.forEach(function (s) { if (res.miss[s.n]) state.miss[s.n] = res.miss[s.n].slice(0, 4000); if (s.n <= 10 && res.notes && res.notes[s.n]) state.notes[s.n] = res.notes[s.n].slice(0, 4000); });
+    /* Stats carried in a summary add up across devices: this visit is one more session. */
+    if (res.stats) { var rs = res.stats; state.stats = { st: rs.st || state.stats.st, cp: rs.cp || state.stats.cp, ss: (rs.ss || 0) + 1, ms: rs.ms || 0 }; }
     /* A summary can hold answers to questions outside the core set. Show them. */
     if (state.view === 'core' && Object.keys(res.a).concat(Object.keys(res.ny)).some(function (k) {
       var e = FIELDS[k.split('#')[0]];
@@ -4265,6 +4401,7 @@ select.in { min-height: 46px; }
     state.how = false; pending = null; carryMsg = null; pasteText = ''; carryOpen = false; confirmReset = false;
     notice = res.old ? 'upgraded' : 'sumLoaded';
     persist(); render(); window.scrollTo(0, 0);
+    log('reload', { from: 'summary' });
   }
   function fillFromPaste() {
     var box = document.getElementById('paste'), text = box ? box.value : pasteText, res;
@@ -4279,6 +4416,195 @@ select.in { min-height: 46px; }
     refreshCarry();
     var y = document.getElementById('sum-yes'); if (y) y.focus();
   }
+
+  /* ---------- version 15: stats, profile check, gaps panel, fix list ---------- */
+  function z2(n) { return (n < 10 ? '0' : '') + n; }
+  function stamp(ms, secs) { var d = new Date(ms); return d.getFullYear() + '-' + z2(d.getMonth() + 1) + '-' + z2(d.getDate()) + ' ' + z2(d.getHours()) + ':' + z2(d.getMinutes()) + (secs ? ':' + z2(d.getSeconds()) : ''); }
+  function unstamp(s) { var m = String(s || '').match(/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)$/); return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() : 0; }
+  /* Time spent: the gaps between taps and typing, each counted up to 10 minutes, so a page left open is not counted as work. */
+  function activity() { var now = Date.now(); if (lastAct !== null) state.stats.ms = (state.stats.ms || 0) + Math.min(Math.max(now - lastAct, 0), MAXGAP); lastAct = now; }
+  /* The first real answer starts the clock. Answers an event code fills in do not count. */
+  function markAnswer() {
+    if (state.stats.st || !hasAnswers()) return;
+    state.stats.st = Date.now(); if (!state.stats.ss) state.stats.ss = 1;
+    log('first_answer');
+  }
+  function statsLine() {
+    var s = state.stats, c = tally(need), n = s.ss || 0;
+    return '[stats] started ' + (s.st ? stamp(s.st) : '-') + ' · copied ' + (s.cp ? stamp(s.cp) : '-') + ' · ' + n + (n === 1 ? ' session' : ' sessions') + ' · ~' + Math.round((s.ms || 0) / 60000) + ' min · ' + c.d + '/' + c.t + ' answered';
+  }
+  function readStats(text) {
+    var m = String(text || '').match(/\[stats\]\s*started (-|\d{4}-\d\d-\d\d \d\d:\d\d) · copied (-|\d{4}-\d\d-\d\d \d\d:\d\d) · (\d+) sessions? · ~(\d+) min/);
+    return m ? { st: unstamp(m[1]), cp: unstamp(m[2]), ss: +m[3], ms: +m[4] * 60000 } : null;
+  }
+  function unanswered() { var out = []; SECS.forEach(function (s) { s.fields.forEach(function (f) { if (need(f) && !fieldDone(f)) out.push(f); }); }); return out; }
+  /* D1, D2: the summary with the profile check after it, for a team to paste into any AI chat. */
+  function checkText() {
+    var un = unanswered();
+    return buildSummary() + '\n\n' + u('checkHead') + '\n' + u('checkPrompt') + '\n\n' + u('checkUn') + ' ' +
+      (un.length ? un.map(function (f) { return f.id + ' ' + tr(f.label); }).join('; ') : u('checkUnNone'));
+  }
+  function copyText(text, st, ta) {
+    var fail = function () { if (ta) { try { ta.value = text; ta.focus(); ta.select(); } catch (e) {} } setStatus(st, u('copyFail')); };
+    try { navigator.clipboard.writeText(text).then(function () { setStatus(st, u('copied')); }, fail); }
+    catch (e) { fail(); }
+  }
+
+  /* D3: gaps the form can see in the team's own answers. They never block a copy. */
+  function ans(k) { var b = k.split('#'), e = FIELDS[b[0]], p = e && e.f.parts[+b[1]]; return p ? peek(k, p) : null; }
+  function picked(k, j) { var a = ans(k); return !!a && ((!!a.on && has(a.on, j)) || (!!a.r && has(a.r, j))); }
+  function done(id) { var e = FIELDS[id]; return !!e && fieldDone(e.f); }
+  function asked(id) { var e = FIELDS[id]; return !!e && need(e.f); }
+  function flags() {
+    var F = [], add = function (k, id) { F.push({ t: u(k), f: id }); }, lv = level();
+    var write = picked('10.5#0', 0) || picked('10.5#0', 1) || picked('10.5#0', 2);
+    if (write && asked('10.4') && (!done('10.4') || picked('10.4#0', 7))) add('flagWrite', '10.4');
+    if (write && asked('8.2') && !done('8.2')) add('flagResp', '8.2');
+    else if (write && picked('8.2#0', 3)) add('flagSlow', '8.2');
+    if (lv === 'protected' && (picked('10.5#0', 6) || picked('10.6#0', 3) || picked('8.4#0', 1) || picked('8.4#0', 2) || picked('8.4#0', 3))) add('flagMeet', '8.4');
+    var give = ans('9.6#0'), how = ans('9.6#1');
+    if (give && how && give.r.length) {
+      if (!how.on.length && !how.other.trim()) add('flagHow', '9.6');
+      else if (how.on.length === 1 && how.on[0] === 3 && !how.other.trim() && [3, 5, 10].some(function (j) { return has(give.r, j); })) add('flagDeliver', '9.6');
+    }
+    if (picked('10.6#0', 2) && picked('1.8#0', 8)) add('flagMentor', '1.8');
+    var ch = ans('10.1#0'), chp = FIELDS['10.1'] && FIELDS['10.1'].f.parts[0];
+    if (ch && chp && ch.rows.some(function (row) { return rowHas(chp, row); }) && asked('10.3') && !done('10.3')) add('flagChannel', '10.3');
+    var sa = ans('3.4#0'), sb = ans('3.4#1');
+    if (sa && sb && (has(sa.on, 1) || has(sa.on, 2)) && !(sb.t || '').trim()) add('flagSecond', '3.4');
+    if (asked('11.1') && !done('11.1')) add('flagOutsiders', '11.1');
+    return F;
+  }
+  function flagsBox(open) {
+    var F = flags(); if (!F.length) return '<div id="flags"></div>';
+    return '<div id="flags"><details class="how flags"' + (open ? ' open' : '') + '><summary>' + esc(u('panelTitle', { n: F.length })) + '</summary><div class="how-body"><p>' + esc(u('panelLead')) + '</p><ul class="flag-list">' +
+      F.map(function (x) { return '<li><button type="button" class="lnk flag" data-act="fix-go" data-f="' + x.f + '"><b>' + x.f + '</b>' + esc(x.t) + '</button></li>'; }).join('') + '</ul></div></details></div>';
+  }
+  function refreshFlags() {
+    var el = document.getElementById('flags'); if (!el) return;
+    var d = el.querySelector('details'); el.outerHTML = flagsBox(!!(d && d.open));
+  }
+
+  /* D4: the fix list a profile check ends with. Codes are question ids (10.4, 9.6-2, 10.1@1) or section notes (N8). */
+  function fixKnown(c) {
+    if (c.charAt(0) === 'N') { var n = +c.slice(1); return SECS.some(function (s) { return s.n === n && s.n <= 10; }); }
+    return !!FIELDS[c];
+  }
+  function fixCodes(text) {
+    var t = String(text || ''), i = t.toLowerCase().lastIndexOf('fix list'), out = [], m;
+    if (i >= 0) { t = t.slice(i + 8); var nl = t.search(/\n\s*\n/); if (nl >= 0) t = t.slice(0, nl); }
+    var re = /(^|[^\w.])(\d{1,2}\.\d{1,2}[a-z]?|[A-D]\d{1,2}|N\d{1,2})(?:-\d{1,2})?(?:[@+!]\d{0,2})?(?!\d)/g;
+    while ((m = re.exec(t)) && out.length < 30) if (!has(out, m[2])) out.push(m[2]);
+    return out;
+  }
+  function snap(c) {
+    if (c.charAt(0) === 'N') return String(state.notes[c.slice(1)] || '').trim();
+    var e = FIELDS[c]; if (!e) return '';
+    return JSON.stringify([state.ny[c] || '', e.f.parts.map(function (p, i) { return p.kind === 'note' ? 0 : peek(key(e.f, i), p); })]);
+  }
+  function setFix(text) {
+    var codes = fixCodes(text);
+    if (!codes.length) { fixMsg = 'fixBad'; return false; }
+    var ids = codes.filter(fixKnown), base = {};
+    ids.forEach(function (c) { base[c] = snap(c); });
+    state.fix = { ids: ids, not: codes.filter(function (c) { return !fixKnown(c); }), base: base };
+    fixMsg = null; fixDraft = '';
+    return true;
+  }
+  function onFix(c) { return !!state.fix && has(state.fix.ids, c); }
+  function fixDone(c) { return onFix(c) && snap(c) !== state.fix.base[c]; }
+  function fixCount() { var ids = state.fix ? state.fix.ids : []; return { d: ids.filter(fixDone).length, t: ids.length }; }
+  function fixChips() {
+    return '<div class="opts chips fix-chips">' + state.fix.ids.map(function (c) {
+      var ok = fixDone(c);
+      return '<button type="button" class="chip' + (ok ? ' is-on' : '') + '" data-act="fix-go" data-f="' + c + '" aria-pressed="' + ok + '">' + (ok ? '✓ ' : '') + esc(c) + '</button>';
+    }).join('') + '</div>';
+  }
+  function renderFix() {
+    var on = !!(state.fix && (state.fix.ids.length || state.fix.not.length));
+    var h = '<details class="how" id="fixbox"' + (fixOpen || on ? ' open' : '') + '><summary>' + esc(u('fixTitle')) + '</summary><div class="how-body"><p>' + esc(u('fixLead')) + '</p>';
+    if (on) {
+      if (state.fix.ids.length) h += '<p class="ok-line">' + esc(u('fixCount', fixCount())) + '</p>' + fixChips();
+      if (state.fix.not.length) h += '<p>' + esc(u('fixNotIn', { l: state.fix.not.join(', ') })) + '</p>';
+    }
+    h += '<textarea class="ta paste" id="fix-in" dir="auto" placeholder="' + esc(u('fixPh')) + '" aria-label="' + esc(u('fixPh')) + '">' + esc(fixDraft) + '</textarea>' +
+      '<div class="actions"><button type="button" class="btn primary small" data-act="fix-set">' + esc(u('fixBtn')) + '</button>' +
+      (on ? '<button type="button" class="btn small" data-act="fix-clear">' + esc(u('fixClear')) + '</button>' : '') +
+      '<span class="status" role="status" id="st-fix">' + (fixMsg ? esc(u(fixMsg)) : '') + '</span></div></div></details>';
+    return h;
+  }
+  function fixBar() {
+    if (!state.fix || !state.fix.ids.length || state.sec === 0) return '';
+    return '<div class="note fixbar" data-l="plain" id="fixbar"><span><b>' + esc(u('fixTitle')) + ':</b> ' + esc(u('fixCount', fixCount())) + '</span>' + fixChips() + '</div>';
+  }
+  function refreshFix() {
+    var b = document.getElementById('fixbar'); if (b) b.outerHTML = fixBar();
+    var x = document.getElementById('fixbox'); if (x) x.outerHTML = renderFix();
+    if (state.sec < SECS.length) SECS[state.sec].fields.forEach(function (f) {
+      var el = document.getElementById('f-' + sid(f.id)); if (!el) return;
+      var want = onFix(f.id) && !fixDone(f.id);
+      if (el.classList.contains('is-fix') !== want) refreshField(f);
+    });
+    var nb = state.sec < SECS.length && document.getElementById('notes-' + SECS[state.sec].n);
+    if (nb) { if (onFix('N' + SECS[state.sec].n) && !fixDone('N' + SECS[state.sec].n)) nb.setAttribute('data-fix', '1'); else nb.removeAttribute('data-fix'); }
+  }
+  /* Go to a question or a notes box from the fix list or the gaps panel. */
+  function goTo(c) {
+    var si = -1, target;
+    if (c.charAt(0) === 'N') { var n = +c.slice(1); SECS.forEach(function (s, i) { if (s.n === n) si = i; }); target = 'notes-' + n; }
+    else { var e = FIELDS[c]; if (!e) return; si = SECS.indexOf(e.s); target = 'f-' + sid(c); if (!e.f.core) state.view = 'all'; }
+    if (si < 0) return;
+    go(si);
+    var el = document.getElementById(target); if (el) { try { el.scrollIntoView({ block: 'start' }); } catch (e1) {} }
+  }
+
+  /* ---------- USAGE LOG (D7) ----------
+     Sends one row per event to the [Log] AI Teammate Team Intake Session Log (a Google Sheet).
+     Only counts and codes: never answers, names, or places. It runs only when the page is opened
+     from its https web link, not inside Claude and not from a saved copy on a device. */
+  var LOG_URL = 'https://script.google.com/macros/s/AKfycbyX5yOM4KqOcYe9h_ROv3ARlUSMcmk3zzu_0cOMmqbSugHPklzV6xOh9sKnb2fNBuJi/exec';
+  var LOG_ON = true;   /* set to false for a high-risk event */
+  var logSt = null;
+  function logOk() { return LOG_ON && standalone && location.protocol === 'https:' && !/^(localhost|127\.)/.test(location.hostname); }
+  function logInit() {
+    var id = '', n = 1, k = KEY + '-log';
+    try {
+      var o = JSON.parse(localStorage.getItem(k) || '{}');
+      id = typeof o.id === 'string' && /^[A-Z0-9]{6}$/.test(o.id) ? o.id : '';
+      n = (typeof o.n === 'number' ? o.n : 0) + 1;
+      if (!id) id = Math.random().toString(36).slice(2, 8).toUpperCase();
+      localStorage.setItem(k, JSON.stringify({ id: id, n: n }));
+    } catch (e) { id = 'NOSTOR'; }
+    logSt = { id: id, n: n, last: Date.now() };
+  }
+  function secLabel(i) { return i >= SECS.length ? 'Finish' : SECS[i].n === 0 ? 'Start' : String(SECS[i].n); }
+  function secAnswered(i) {
+    if (i >= SECS.length) return '';
+    var d = 0, t = 0; SECS[i].fields.forEach(function (f) { if (need(f)) { t++; if (fieldDone(f)) d++; } });
+    return d + '/' + t;
+  }
+  function evCode() {
+    if (state.code) return (CODES[state.code] && CODES[state.code].name) || state.code;
+    try { return decodeURIComponent(String(location.hash || '').slice(1)).trim().slice(0, 40); } catch (e) { return ''; }
+  }
+  function log(event, extra) {
+    if (!logOk()) return;
+    try {
+      if (!logSt) logInit();
+      var now = Date.now(), c = tally(need), src = '';
+      try { src = new URLSearchParams(location.search).get('src') || 'direct'; } catch (e0) { src = 'direct'; }
+      var body = { id: logSt.id, session: logSt.n, event: event, deviceTime: stamp(now, true),
+        secondsSinceLast: Math.round((now - logSt.last) / 1000), answered: c.d, total: c.t,
+        code: evCode(), lang: state.lang, version: FORM.id + '/web' + WEB_VERSION,
+        device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'mobile' : 'desktop', source: src };
+      if (extra) Object.keys(extra).forEach(function (x) { body[x] = extra[x]; });
+      logSt.last = now;
+      var data = JSON.stringify(body);
+      if (event === 'leave' && navigator.sendBeacon) navigator.sendBeacon(LOG_URL, data);
+      else fetch(LOG_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: data }).catch(function () {});
+    } catch (e) { /* the log must never break the form */ }
+  }
+  function skipped() { return unanswered().map(function (f) { return f.id; }); }
 
   /* ---------- finish screen ---------- */
   function renderFinish() {
@@ -4383,6 +4709,7 @@ select.in { min-height: 46px; }
         f.parts.forEach(function (p) { h += paperPart(p); });
         h += '</div>';
       });
+      if (s.n <= 10) h += '<div class="pp-field"><h3>' + esc(u('notesLabel')) + '</h3><div class="ln"></div><div class="ln"></div></div>';
       h += '<div class="pp-field"><h3>' + esc(u('missing')) + '</h3><div class="ln"></div><div class="ln"></div></div></section>';
     });
     $paper.innerHTML = h;
@@ -4399,8 +4726,10 @@ select.in { min-height: 46px; }
     if (state.sec < SECS.length) renderSection(); else renderFinish();
   }
   function go(n) {
+    var was = state.sec, wasDone = secAnswered(was);
     state.sec = Math.max(0, Math.min(SECS.length, n));
     if (state.sec < SECS.length && !secVisible(SECS[state.sec])) state.sec = step(state.sec, 1);
+    if (was !== state.sec) log('nav', { from: secLabel(was), to: secLabel(state.sec), sectionAnswered: wasDone });
     state.how = false;
     confirmReset = false;
     notice = null; codeMsg = null;
@@ -4450,23 +4779,41 @@ select.in { min-height: 46px; }
   function onClick(e) {
     var el = e.target.closest ? e.target.closest('[data-act]') : null; if (!el) return;
     var d = el.dataset, act = d.act;
-    if (act === 'lang') { if (PACKS[d.l]) { state.lang = d.l; applyLang(); persist(); render(); } return; }
+    activity();
+    if (act === 'lang') { if (PACKS[d.l]) { state.lang = d.l; applyLang(); persist(); render(); log('lang', { to: d.l }); } return; }
     if (act === 'code-set' || act === 'code-off') {
       var ci = document.getElementById('code-in');
-      setCode(act === 'code-off' ? '' : (ci ? ci.value : ''));
+      var codeOk = setCode(act === 'code-off' ? '' : (ci ? ci.value : ''));
       persist(); render();
+      if (act === 'code-set' && codeOk && state.code) log('code');
       var cn = document.getElementById('code-in'); if (cn) { try { cn.focus({ preventScroll: true }); } catch (e0) {} }
       return;
     }
     if (act === 'view') { setView(d.v); return; }
     if (act === 'show-all') { setView('all'); return; }
     if (act === 'go') { go(+d.s); return; }
-    if (act === 'copy') { doCopy(d.t); return; }
+    if (act === 'copy') {
+      if (d.t === 'sum' || d.t === 'doc') { state.stats.cp = Date.now(); persist(); if (d.t === 'sum') liveSummary(); log('copy', { from: d.t === 'doc' ? 'doc' : 'summary', skipped: skipped() }); }
+      doCopy(d.t); return;
+    }
+    if (act === 'copy-check') {
+      state.stats.cp = Date.now(); persist(); liveSummary();
+      copyText(checkText(), 'st-sum', document.getElementById('sum'));
+      log('copy_check', { skipped: skipped() }); return;
+    }
+    if (act === 'fix-set') {
+      var fi = document.getElementById('fix-in');
+      if (setFix(fi ? fi.value : fixDraft)) { persist(); fixOpen = true; render(); log('jump', { to: state.fix.ids[0] || '' }); }
+      else { var fb = document.getElementById('fixbox'); if (fb) { fixOpen = true; fb.outerHTML = renderFix(); } }
+      return;
+    }
+    if (act === 'fix-clear') { state.fix = null; fixMsg = null; persist(); render(); return; }
+    if (act === 'fix-go') { goTo(d.f); return; }
     if (act === 'save') { doSave(d.t); return; }
     if (act === 'print') { renderPaper(); window.print(); return; }
     if (act === 'reset') { confirmReset = true; renderFinish(); var y = document.getElementById('reset-yes'); if (y) y.focus(); return; }
     if (act === 'reset-no') { confirmReset = false; renderFinish(); return; }
-    if (act === 'reset-yes') { state.a = {}; state.miss = {}; state.ny = {}; state.view = 'core'; state.code = null; state.lang = 'en'; build(null); confirmReset = false; pasteText = ''; carryOpen = false; go(0); return; }
+    if (act === 'reset-yes') { state.a = {}; state.miss = {}; state.ny = {}; state.notes = {}; state.fix = null; state.stats = {}; fixDraft = ''; fixMsg = null; state.view = 'core'; state.code = null; state.lang = 'en'; build(null); confirmReset = false; pasteText = ''; carryOpen = false; go(0); return; }
     if (act === 'jump') {
       var box = document.getElementById('sumbox'), cb = document.getElementById('sum-copy');
       if (box) box.scrollIntoView({ block: 'start' });
@@ -4479,7 +4826,7 @@ select.in { min-height: 46px; }
     if (act === 'ny') {
       var ne = FIELDS[d.f]; if (!ne || !ne.f.ny) return;
       if (state.ny[d.f] === d.v) delete state.ny[d.f]; else state.ny[d.f] = d.v;
-      persist(); refreshField(ne.f, el); updateProgress(); liveSummary();
+      persist(); refreshField(ne.f, el); markAnswer(); updateProgress(); liveSummary();
       return;
     }
     if (!d.k) return;
@@ -4520,15 +4867,21 @@ select.in { min-height: 46px; }
       if (added && fresh) { var cs = fresh.querySelectorAll('.card'), fi = cs.length ? cs[cs.length - 1].querySelector('input, select') : null; if (fi) { try { fi.focus(); } catch (e3) {} } }
       syncDeps(f.id);
     }
-    updateProgress(); liveSummary();
+    markAnswer(); updateProgress(); liveSummary();
   }
   function onInput(e) {
     var el = e.target, d = el.dataset;
     if (el.id === 'paste') { pasteText = el.value; return; }
     if (el.id === 'code-in') { codeDraft = el.value; return; }
+    if (el.id === 'fix-in') { fixDraft = el.value; return; }
+    activity();
+    if (d.note !== undefined) {
+      if (el.value.trim()) state.notes[d.note] = el.value.slice(0, 4000); else delete state.notes[d.note];
+      markAnswer(); persist(); liveSummary(); return;
+    }
     if (d.miss) {
       if (el.value.trim()) state.miss[d.miss] = el.value; else delete state.miss[d.miss];
-      persist(); liveSummary(); return;
+      markAnswer(); persist(); liveSummary(); return;
     }
     if (!d.in || !d.k) return;
     var bits = d.k.split('#'), ent = FIELDS[bits[0]]; if (!ent) return;
@@ -4540,7 +4893,7 @@ select.in { min-height: 46px; }
     else if (d.in === 'other') a.other = el.value;
     else if (d.in === 'row') { if (el.value.trim()) a.v[+d.i] = el.value; else delete a.v[+d.i]; }
     else if (d.in === 'cell') { var row = a.rows[+d.i]; if (row) row[+d.c] = p.cols[+d.c].opts ? parseInt(el.value, 10) : el.value; }
-    persist(); updateProgress(); liveSummary();
+    persist(); markAnswer(); updateProgress(); liveSummary();
   }
   function onChange(e) {
     if (e.target.tagName === 'SELECT') { onInput(e); return; }
@@ -4550,7 +4903,7 @@ select.in { min-height: 46px; }
     r.onload = function () {
       var ok = false;
       try { ok = adopt(JSON.parse(r.result)); } catch (err) { ok = false; }
-      if (ok) { notice = wasOld ? 'upgraded' : 'loaded'; confirmReset = false; applyLang(); persist(); render(); window.scrollTo(0, 0); }
+      if (ok) { notice = wasOld ? 'upgraded' : 'loaded'; confirmReset = false; applyLang(); persist(); render(); window.scrollTo(0, 0); log('reload', { from: 'file' }); }
       else setStatus('st-prog', u('loadBad'));
     };
     r.onerror = function () { setStatus('st-prog', u('loadBad')); };
@@ -4573,20 +4926,24 @@ select.in { min-height: 46px; }
     /* A link can carry the code: ...#ISRAEL27 */
     /* It is used on a first visit, and on a later visit as long as no code is set and nothing is answered yet. */
     if (!state.code && !hasAnswers()) { try { var hc = String(location.hash || '').slice(1).toUpperCase().replace(/[^A-Z0-9]/g, ''); if (hc && CODES[hc]) { setCode(hc); codeMsg = null; } } catch (e2) {} }
+    if (state.stats.st) { state.stats.ss = (state.stats.ss || 0) + 1; saveNow(); }
     applyLang(); render();
+    log('open', { to: secLabel(state.sec) });
   }
 
   $top.addEventListener('click', onClick);
   $main.addEventListener('click', onClick);
   $main.addEventListener('input', onInput);
   $main.addEventListener('change', onChange);
-  $main.addEventListener('toggle', function (e) { if (e.target.id === 'how') { state.how = e.target.open; persist(); } else if (e.target.id === 'carry') carryOpen = e.target.open; }, true);
+  $main.addEventListener('toggle', function (e) { if (e.target.id === 'how') { state.how = e.target.open; persist(); } else if (e.target.id === 'carry') carryOpen = e.target.open; else if (e.target.id === 'fixbox') fixOpen = e.target.open; }, true);
   window.addEventListener('beforeprint', renderPaper);
   window.addEventListener('pagehide', saveNow);
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') saveNow(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { saveNow(); log('leave', { from: secLabel(state.sec), sectionAnswered: secAnswered(state.sec) }); lastAct = null; }
+  });
 
-  /* A copy opened on its own makes no network requests at all and uses the device's own fonts.
-     Inside Claude the page also loads its typefaces, after it is drawn. */
+  /* A copy opened on its own uses the device's own fonts. Opened from its https web link, it also sends
+     the usage log (see USAGE LOG). Inside Claude the page loads its typefaces, after it is drawn. */
   if (!standalone) {
     try {
       var link = document.createElement('link');
@@ -4608,7 +4965,7 @@ select.in { min-height: 46px; }
 
   start();
 
-  window.__intake = { setCode: function (c) { var r = setCode(c); render(); return r; }, ids: function () { return SECS.map(function (s) { return s.fields.map(function (f) { return f.id; }); }); }, opts: function (k) { var b = k.split('#'); return FIELDS[b[0]].f.parts[+b[1]].opts; }, state: function () { return state; }, level: level, stage: stage, suggested: suggested, buildDoc: buildDoc, buildNotes: buildNotes, buildSummary: buildSummary, readSummary: readSummary, langs: langs, setLang: function (l) { if (has(langs(), l)) { state.lang = l; render(); } }, older: OLDER, adopt: adopt, exportState: exportState, go: go, setView: setView, tally: tally, need: need, renderPaper: renderPaper };
+  window.__intake = { flags: flags, checkText: checkText, setFix: function (t) { var r = setFix(t); render(); return r; }, fixCount: fixCount, statsLine: statsLine, setCode: function (c) { var r = setCode(c); render(); return r; }, ids: function () { return SECS.map(function (s) { return s.fields.map(function (f) { return f.id; }); }); }, opts: function (k) { var b = k.split('#'); return FIELDS[b[0]].f.parts[+b[1]].opts; }, state: function () { return state; }, level: level, stage: stage, suggested: suggested, buildDoc: buildDoc, buildNotes: buildNotes, buildSummary: buildSummary, readSummary: readSummary, langs: langs, setLang: function (l) { if (has(langs(), l)) { state.lang = l; render(); } }, older: OLDER, adopt: adopt, exportState: exportState, go: go, setView: setView, tally: tally, need: need, renderPaper: renderPaper };
 })();
 </script>
 
